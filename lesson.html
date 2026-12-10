@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미니 CD 키링 수업</title>
+<meta name="claude:search" content="미니 CD 키링을 만드는 수업 안내 페이지예요. 케이스에 인쇄한 종이를 넣는 법과 아이폰·안드로이드에서 NFC 앱으로 링크를 넣는 법을 한국어 유튜브 영상으로 단계별로 모았어요. 앨범 A면·B면처럼 나뉜 영상 목록, 폰 종류 고르기, 단계별 체크 칸이 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a friendly class handout for middle schoolers
+   IDEA a CD album insert: cover band, Side A (case) and Side B (NFC) as tracklists
+   PICTURE an open mini CD case with disc, inserts and a phone tapping its NFC sticker
+   COLOUR white ground, hot pink field, deep ink, cyan for NFC waves
+   TYPE Black Han Sans + IBM Plex Sans KR
+   LAYOUT pink band: title and steps beside the drawing; below, Side A and Side B lists in full width; phone stacks title, picture, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#17141c,#f3eff6);--soft:light-dark(#5d5866,#b9b2c2);--pink:light-dark(#ff4f8b,#ff5c95);--pinkbg:light-dark(#ff4f8b,#3a1426);--onpink:light-dark(#ffffff,#ffe3ee);--cyan:light-dark(#008fa3,#3fd4e6);--card:light-dark(#ffffff,#1b1820);--line:light-dark(#e7e2ea,#2e2935);--tint:light-dark(#fff1f6,#1f1520)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--pinkbg);color:var(--onpink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font:400 clamp(34px,5vw,52px)/1.08 "Black Han Sans",sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h2{font:400 clamp(26px,3.4vw,36px)/1.1 "Black Han Sans",sans-serif;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 4px;line-height:1.35}
+.lead{font-size:17px;margin:0 0 20px;max-width:34em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--onpink) 14%,transparent)}
+.steps b{flex:none;white-space:nowrap}
+.pic svg{width:100%;height:auto;display:block}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:8px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}
+.box ul{margin:6px 0 0;padding-left:1.2em}
+.box li{margin:3px 0}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.nums span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.side{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.side .tag{font:400 20px "Black Han Sans",sans-serif;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 12px}
+.side p{margin:0;color:var(--soft)}
+.part{margin:26px 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.part h3{font-size:19px}
+.part label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);cursor:pointer;min-height:44px}
+.part input{width:22px;height:22px;accent-color:var(--pink)}
+.part.done h3{text-decoration:line-through;text-decoration-color:var(--pink)}
+.how{margin:0 0 12px;color:var(--soft);max-width:60em}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:12px}
+.v{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);transition:border-color .15s,transform .15s}
+.v:hover,.v:focus-visible{border-color:var(--pink);transform:translateY(-2px);outline:none}
+.v:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 40%,transparent)}
+.play{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pink)}
+.v.best .play{background:var(--pink);color:#fff}
+.v small{display:block;color:var(--soft);font-size:14px}
+.v p{margin:6px 0 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);white-space:nowrap}
+.chip.ios{border-color:var(--ink)}
+.chip.and{border-color:var(--cyan);color:var(--cyan)}
+.chip.pick{background:var(--pink);border-color:var(--pink);color:#fff}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{font:600 16px "IBM Plex Sans KR",sans-serif;border:0;border-radius:999px;padding:8px 18px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.phonebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 6px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.tips .box{background:var(--tint);border-color:transparent}
+.copy{font:600 15px "IBM Plex Sans KR",sans-serif;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}
+.app{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.app code{overflow-wrap:anywhere;font-size:15px}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:2}.steps{order:3}}
+@media(prefers-reduced-motion:reduce){.v{transition:none}.wave{animation:none!important}}
+@keyframes ping{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.wave{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+.wave.w2{animation-delay:.4s}.wave.w3{animation-delay:.8s}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>미니 CD 키링 만들기</h1>
+      <p class="lead">인쇄한 종이를 케이스에 넣고, 휴대폰을 대면 노래 링크가 열리도록 NFC 스티커에 링크를 넣어요. 단계마다 따라 할 영상을 모았어요.</p>
+      <ol class="steps">
+        <li><b>준비</b><span>웹앱에서 그림을 넣고 A4 PDF를 100% 배율로 인쇄해요.</span></li>
+        <li><b>A면</b><span>칸을 잘라 케이스에 종이와 CD를 넣어요.</span></li>
+        <li><b>B면</b><span>NFC를 켜고 앱으로 스티커에 링크를 써요.</span></li>
+        <li><b>확인</b><span>폰을 대 보고 링크가 열리면 완성이에요.</span></li>
+      </ol>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 540 380" role="img">
+        <defs>
+          <linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff6b9c"/></linearGradient>
+          <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient>
+          <radialGradient id="disc" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f7f4ff"/><stop offset=".45" stop-color="#c9e9ff"/><stop offset=".7" stop-color="#ffc9e3"/><stop offset="1" stop-color="#d9d2f2"/></radialGradient>
+          <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2733"/><stop offset="1" stop-color="#15131a"/></linearGradient>
+        </defs>
+        <ellipse cx="250" cy="338" rx="220" ry="18" fill="#000" opacity=".16"/>
+        <!-- left half: cover -->
+        <g transform="translate(40 110) rotate(-4)">
+          <rect x="0" y="0" width="200" height="210" rx="10" fill="#17141c" opacity=".25" transform="translate(6 8)"/>
+          <rect x="0" y="0" width="200" height="210" rx="10" fill="url(#art)"/>
+          <circle cx="140" cy="70" r="40" fill="#fff" opacity=".85"/>
+          <circle cx="62" cy="150" r="28" fill="#17141c" opacity=".85"/>
+          <path d="M20 190 Q100 120 180 190" stroke="#fff" stroke-width="6" fill="none" opacity=".7"/>
+          <rect x="0" y="0" width="200" height="210" rx="10" fill="url(#case)" stroke="#fff" stroke-width="3"/>
+          <rect x="14" y="14" width="74" height="10" rx="5" fill="#fff" opacity=".9"/>
+        </g>
+        <!-- right half: tray with disc -->
+        <g transform="translate(250 112) rotate(3)">
+          <rect x="0" y="0" width="210" height="210" rx="10" fill="#17141c" opacity=".25" transform="translate(6 8)"/>
+          <rect x="0" y="0" width="210" height="210" rx="10" fill="#f6f2f8"/>
+          <circle cx="105" cy="105" r="92" fill="url(#disc)" stroke="#bdb3cc" stroke-width="2"/>
+          <circle cx="105" cy="105" r="92" fill="url(#sheen)"/>
+          <circle cx="105" cy="105" r="30" fill="#fff" opacity=".7"/>
+          <circle cx="105" cy="105" r="10" fill="#f6f2f8" stroke="#bdb3cc" stroke-width="2"/>
+          <rect x="0" y="0" width="210" height="210" rx="10" fill="url(#case)" stroke="#fff" stroke-width="3"/>
+          <circle cx="182" cy="186" r="15" fill="#3fd4e6" stroke="#fff" stroke-width="3"/>
+        </g>
+        <!-- keyring -->
+        <circle cx="46" cy="104" r="18" fill="none" stroke="#fff" stroke-width="6"/>
+        <!-- NFC waves -->
+        <g fill="none" stroke="#3fd4e6" stroke-width="5" stroke-linecap="round">
+          <path class="wave" d="M452 262 a24 24 0 0 1 24 -24"/>
+          <path class="wave w2" d="M444 254 a40 40 0 0 1 40 -40"/>
+          <path class="wave w3" d="M436 246 a56 56 0 0 1 56 -56"/>
+        </g>
+        <!-- phone -->
+        <g transform="translate(452 30) rotate(16)">
+          <rect x="0" y="0" width="88" height="170" rx="16" fill="#17141c"/>
+          <rect x="6" y="10" width="76" height="150" rx="11" fill="url(#screen)"/>
+          <rect x="16" y="24" width="56" height="56" rx="8" fill="url(#art)"/>
+          <rect x="16" y="90" width="44" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+          <rect x="16" y="103" width="32" height="6" rx="3" fill="#fff" opacity=".5"/>
+          <circle cx="44" cy="134" r="12" fill="#ff4f8b"/>
+          <path d="M40 128 l10 6 -10 6z" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <div class="side"><span class="tag">준비</span><h2>인쇄와 준비물</h2></div>
+      <div class="kit">
+        <div class="box">
+          <h3>케이스 종이 만들기</h3>
+          <p style="margin:4px 0">웹앱에서 칸마다 그림을 넣고 「A4 PDF 받기」를 눌러요. 인쇄할 때 배율은 꼭 <b>100%(실제 크기)</b>로 맞춰요.</p>
+          <div class="app"><code id="appUrl">https://techkwon.github.io/mini-cd-case-maker/</code><button class="copy" type="button" data-copy="appUrl">주소 복사</button></div>
+          <p style="margin:10px 0 0"><a href="https://techkwon.github.io/mini-cd-case-maker/">미니 CD 케이스 공방 열기</a></p>
+        </div>
+        <div class="box">
+          <h3>자르는 크기</h3>
+          <div class="nums"><span>앞커버 84×42mm</span><span>뒷면 65×39mm</span><span>CD Ø39mm</span><span>구멍 Ø5mm</span></div>
+          <p style="margin:10px 0 0;font-size:15px;color:var(--soft)">종이에 있는 50mm 자를 재서 50mm가 맞으면 배율이 맞은 거예요.</p>
+        </div>
+        <div class="box">
+          <h3>준비물</h3>
+          <ul>
+            <li>미니 CD 키링 케이스</li>
+            <li>NFC 스티커 (NTAG213이 무난해요)</li>
+            <li>가위나 칼, 자</li>
+            <li>NFC가 되는 휴대폰</li>
+            <li>넣을 노래나 영상 링크</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="side"><span class="tag">A면</span><h2>케이스에 종이 넣기</h2><p>잘라 둔 종이와 CD를 케이스에 끼워요.</p></div>
+      <div id="sideA"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="side"><span class="tag">B면</span><h2>NFC 스티커에 링크 넣기</h2><p>내 폰에 맞는 영상만 골라 볼 수 있어요.</p></div>
+      <div class="phonebar">
+        <span>내 폰은</span>
+        <div class="seg" role="group" aria-label="폰 종류">
+          <button type="button" data-phone="all" aria-pressed="true">전체</button>
+          <button type="button" data-phone="ios" aria-pressed="false">아이폰</button>
+          <button type="button" data-phone="and" aria-pressed="false">안드로이드</button>
+        </div>
+      </div>
+      <div id="sideB"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="side"><span class="tag">확인</span><h2>안 될 때 살펴볼 것</h2></div>
+      <div class="tips">
+        <div class="box"><h3>폰이 스티커를 못 읽어요</h3><p style="margin:4px 0 0">아이폰은 폰 윗부분, 안드로이드는 폰 뒷면 가운데쯤을 스티커에 대고 1~2초 기다려요. 갤럭시는 설정에서 NFC가 켜져 있는지 봐요.</p></div>
+        <div class="box"><h3>앱에서 쓰기가 막혀요</h3><p style="margin:4px 0 0">NFC 앱 가운데 쓰기가 유료인 것도 있어요. 앱 이름과 만든 곳(NFC Tools는 wakdev)을 확인하고 설치해요.</p></div>
+        <div class="box"><h3>유튜브 앱 대신 브라우저가 열려요</h3><p style="margin:4px 0 0">안드로이드는 설정 &gt; 애플리케이션 &gt; YouTube에서 「지원되는 링크 열기」를 켜요.</p></div>
+        <div class="box"><h3>케이스 안에서 안 읽혀요</h3><p style="margin:4px 0 0">스티커가 너무 작거나 금속 근처면 잘 안 읽혀요. 뒷면 종이 뒤쪽처럼 폰이 닿기 쉬운 곳에 붙여요.</p></div>
+      </div>
+      <p class="note">영상은 유튜브 제목·채널·설명을 보고 골랐어요. 수업 전에 선생님이 한 번 보고 쓰세요. 체크 표시는 이 기기에만 저장돼요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:20px"><div class="wrap" style="color:var(--soft);font-size:14px">미니 CD 키링 수업 안내 · 영상 저작권은 각 채널에 있어요.</div></footer>
+
+<script>
+{
+const Y = id => "https://www.youtube.com/watch?v=" + id;
+const S = id => "https://www.youtube.com/shorts/" + id;
+const A = [
+  { key: "a1", title: "순서 익히기", how: "종이를 어느 칸에 어떤 순서로 넣는지 먼저 봐요.", vids: [
+    { url: Y("X6ObRlT-Ij8"), t: "누구나 쉽게 따라하는 미니 CD 키링 조립 방법!", ch: "블랭커팩토리", kind: "일반 영상", best: true, why: "미조립 키트 조립 안내 영상이라 종이 넣는 순서를 보기 좋아요." },
+    { url: S("yfiqVgwnl_4"), t: "초미니CD 키링 완전정복 가이드!", ch: "하삐하삐", kind: "쇼츠", why: "짧게 전체 모습을 훑어봐요." }
+  ]},
+  { key: "a2", title: "처음부터 끝까지 따라 하기", how: "앨범 그림으로 만들고 NFC까지 넣는 전체 흐름이에요.", vids: [
+    { url: Y("3edCDyiB_FU"), t: "진짜 작동되는 미니 CD 키링 만들기!! feat. 플레이브", ch: "마니랜드", kind: "일반 영상 · 자막", best: true, why: "케이스 만들기부터 NFC로 유튜브를 여는 설정까지 이어서 보여 줘요." },
+    { url: S("3XSozFQdgEc"), t: "스마트폰에 대면 노래 나오는 CD 키링", ch: "덱스터의 다꾸실험실", kind: "쇼츠", why: "완성하면 어떻게 쓰는지 보여 줘요." },
+    { url: S("lT_nb6JyTlU"), t: "프린터기 없이 CD키링 DIY", ch: "푸랑상점", kind: "쇼츠", why: "인쇄 없이 꾸미는 방법도 있어요." },
+    { url: S("TdcijfCIkXE"), t: "다이소 재료로 미니 CD 케이스 키링 만들기!", ch: "설리모먼트", kind: "쇼츠", why: "쉽게 구하는 재료로 만들어요." }
+  ]},
+  { key: "a3", title: "선생님용: 인쇄·자르기 실수 줄이기", how: "템플릿과 실물 비교, 자주 하는 실수가 챕터로 나뉘어 있어요.", vids: [
+    { url: Y("q_RWPZJR8vA"), t: "미니 CD 키링 만들기에 대한 모든 것", ch: "블랭커팩토리", kind: "일반 영상 · 챕터 15개", why: "인쇄 파일을 만들 때 미리 보면 좋아요." }
+  ]}
+];
+const B = [
+  { key: "b1", title: "폰에서 NFC 켜기", how: "최근 아이폰은 따로 켤 필요가 없고, 아이폰 7~X는 제어 센터에 NFC 태그 리더기를 추가해요. 갤럭시는 설정에서 NFC를 켜요.", vids: [
+    { url: Y("ifKdL6n0yDE"), t: "아이폰에서 NFC 활성화하는 방법", ch: "Easy Solutions26", kind: "1분 19초", phone: "ios", why: "아이폰 NFC 켜기와 쓰는 법이에요." },
+    { url: Y("OQ7F-jfp1aA"), t: "NFC 읽기/쓰기 설정 방법(갤럭시폰)", ch: "모바일스탬프 착착", kind: "44초", phone: "and", why: "갤럭시에서 NFC 읽기·쓰기를 켜요." }
+  ]},
+  { key: "b2", title: "앱 깔고 스티커에 링크 쓰기", how: "NFC 앱을 깔고, 노래나 영상 주소를 복사해 URL로 써요.", vids: [
+    { url: S("I1b6YvSD26Q"), t: "[티처몰] NFC 쉽게 따라하기 - AI CD 키링 만들어보기!! ISO편", ch: "티처몰", kind: "쇼츠", phone: "ios", best: true, why: "아이폰으로 CD 키링에 링크를 넣는 과정이에요." },
+    { url: S("vbOPu0EnZD8"), t: "[티처몰] NFC 쉽게 따라하기 - AI CD 키링 만들어보기!! 안드로이드편", ch: "티처몰", kind: "쇼츠", phone: "and", best: true, why: "같은 과정을 안드로이드로 보여 줘요." },
+    { url: Y("uI-dX0l_9Yg"), t: "아이폰, 갤럭시 1초만에 자동 네비·음악·와이파이 실행! 숨겨진 NFC 사용방법", ch: "현승코리아", kind: "7분 14초 · 챕터", phone: "both", why: "아이폰 사용방법과 안드로이드 사용방법이 챕터로 나뉘어 있어요." },
+    { url: Y("NAtLq_D-HRg"), t: "(진짜 쉬움) NFC 1분 연결 방법", ch: "인공지능미니쌤", kind: "1분 17초", why: "선생님 채널, NFC 키링 키트로 시연해요." },
+    { url: S("5may0qt1rAY"), t: "NFC 스티커로 URL 링크 등록하는 방법! 1분 안에 끝", ch: "사토", kind: "쇼츠", why: "스티커·키링 모두 되는 링크 등록 방법이에요." },
+    { url: S("qWwKx8I-j_A"), t: "CD키링 NFC 등록하기", ch: "MOW MOW", kind: "쇼츠", why: "CD 키링에 NFC를 등록하는 모습이에요." },
+    { url: S("1cobPyRHi20"), t: "nfc tools 사용방법", ch: "이도도", kind: "쇼츠", why: "NFC Tools 앱 화면을 따라 해요." }
+  ]},
+  { key: "b3", title: "스티커 붙이기", how: "링크를 다 쓴 스티커를 케이스에 붙여요.", vids: [
+    { url: S("z_qB25PR2Lg"), t: "미니CD 키링, NFC스티커 부착", ch: "앤캘리공방", kind: "쇼츠", why: "스티커를 어디에 붙이는지 보여 줘요." }
+  ]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("cdk-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("cdk-" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const done = store.get("done", {});
+let phone = store.get("phone", "all");
+const PH = { ios: '<span class="chip ios">아이폰</span>', and: '<span class="chip and">안드로이드</span>', both: '<span class="chip ios">아이폰</span><span class="chip and">안드로이드</span>' };
+const icon = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg>';
+const card = v => `<a class="v${v.best ? " best" : ""}" href="${esc(v.url)}" target="_blank" rel="noopener" data-phone="${v.phone || "any"}"><span class="play">${icon}</span><span><h3>${esc(v.t)}</h3><small>${esc(v.ch)} · ${esc(v.kind)}</small><p>${esc(v.why)}</p><span class="chips">${v.best ? '<span class="chip pick">추천</span>' : ""}${PH[v.phone] || ""}</span></span></a>`;
+const part = p => `<div class="part${done[p.key] ? " done" : ""}" id="${p.key}"><h3>${esc(p.title)}</h3><label><input type="checkbox" data-key="${p.key}"${done[p.key] ? " checked" : ""}>다 했어요</label></div><p class="how">${esc(p.how)}</p><div class="list">${p.vids.map(card).join("")}</div>`;
+document.getElementById("sideA").innerHTML = A.map(part).join("");
+document.getElementById("sideB").innerHTML = B.map(part).join("");
+
+function applyPhone() {
+  for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", String(b.dataset.phone === phone));
+  for (const v of document.querySelectorAll("#sideB .v")) {
+    const p = v.dataset.phone;
+    v.hidden = !(phone === "all" || p === "any" || p === "both" || p === phone);
+  }
+}
+for (const b of document.querySelectorAll(".seg button")) b.addEventListener("click", () => { phone = b.dataset.phone; store.set("phone", phone); applyPhone(); });
+applyPhone();
+
+document.addEventListener("change", e => {
+  const k = e.target.dataset && e.target.dataset.key;
+  if (!k) return;
+  done[k] = e.target.checked;
+  store.set("done", done);
+  document.getElementById(k).classList.toggle("done", e.target.checked);
+});
+for (const btn of document.querySelectorAll("[data-copy]")) btn.addEventListener("click", async () => {
+  const txt = document.getElementById(btn.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(txt); btn.textContent = "복사했어요"; }
+  catch (e) { btn.textContent = "길게 눌러 복사하세요"; }
+  setTimeout(() => { btn.textContent = "주소 복사"; }, 2000);
+});
+}
+</script>
+</body>
+</html>
